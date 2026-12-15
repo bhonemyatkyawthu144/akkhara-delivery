@@ -1,0 +1,166 @@
+/* ==========================================================
+   Akkhara Delivery — Design tokens
+   Brand: Navy #000080 · Accent: Amber
+   ========================================================== */
+:root {
+  /* Brand scale */
+  --navy-950: #00003a;
+  --navy-900: #000052;
+  --navy-800: #00006b;
+  --navy: #000080;
+  --navy-600: #1c1ca3;
+  --navy-500: #3a3ac4;
+  --navy-300: #9d9de0;
+  --navy-200: #c9c9ef;
+  --navy-100: #e5e5f7;
+  --navy-50: #f2f2fb;
+
+  --amber: #ffb020;
+  --amber-600: #e89a00;
+  --amber-700: #b87600;
+  --amber-200: #ffe1a3;
+  --amber-100: #fff2d4;
+  --amber-50: #fff9eb;
+
+  /* Semantic (light) */
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --surface-2: #f0f1f8;
+  --surface-3: #e7e8f2;
+  --line: #e3e5ef;
+  --line-strong: #cfd2e2;
+  --ink: #0a0b2e;
+  --ink-2: #2b2d4f;
+  --muted: #6a6d8a;
+  --subtle: #9a9cb5;
+  --on-primary: #ffffff;
+
+  --primary: var(--navy);
+  --primary-press: var(--navy-800);
+  --primary-soft: var(--navy-50);
+  --primary-soft-2: var(--navy-100);
+  --primary-ink: var(--navy);
+  --accent: var(--amber);
+  --accent-ink: #5c3b00;
+  --accent-soft: var(--amber-100);
+
+  --success: #0f9d58;
+  --success-soft: #e3f6ec;
+  --warning: #d97706;
+  --warning-soft: #fff1dc;
+  --error: #e0383e;
+  --error-soft: #fde8e9;
+  --info: var(--navy-500);
+  --info-soft: var(--navy-50);
+
+  /* Map */
+  --map-land: #eceef6;
+  --map-block: #e3e6f0;
+  --map-road: #ffffff;
+  --map-road-edge: #d6d9e7;
+  --map-major: #ffffff;
+  --map-water: #cfdcf3;
+  --map-park: #d9ecd9;
+  --map-label: #8a8da6;
+
+  /* Type */
+  --font-ui: "Inter", -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, "SF Pro Display", "Noto Sans Myanmar", sans-serif;
+  --t-display: 700 30px/1.12 var(--font-display);
+  --t-h1: 700 26px/1.15 var(--font-display);
+  --t-h2: 700 20px/1.25 var(--font-display);
+  --t-h3: 650 17px/1.3 var(--font-display);
+  --t-body: 400 15px/1.45 var(--font-ui);
+  --t-label: 500 13px/1.35 var(--font-ui);
+  --t-caption: 500 12px/1.35 var(--font-ui);
+
+  /* Radius */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Spacing */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px;
+  --gutter: 20px;
+
+  /* Elevation */
+  --sh-1: 0 1px 2px rgba(10, 11, 46, .05), 0 1px 1px rgba(10, 11, 46, .03);
+  --sh-2: 0 6px 18px -6px rgba(10, 11, 46, .12), 0 2px 6px -2px rgba(10, 11, 46, .06);
+  --sh-3: 0 18px 40px -12px rgba(10, 11, 46, .22), 0 6px 14px -6px rgba(10, 11, 46, .10);
+  --sh-primary: 0 10px 22px -10px rgba(0, 0, 128, .55);
+  --sh-accent: 0 10px 22px -10px rgba(232, 154, 0, .6);
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 380ms;
+
+  /* Components */
+  --btn-h: 54px;
+  --input-h: 54px;
+  --icon: 20px;
+}
+
+/* ---------- In-app dark theme (Settings › Theme) ---------- */
+.app[data-theme="dark"] {
+  --bg: #07081f;
+  --surface: #10122e;
+  --surface-2: #171a3b;
+  --surface-3: #212448;
+  --line: #23264a;
+  --line-strong: #33375f;
+  --ink: #f2f3fb;
+  --ink-2: #d5d7ec;
+  --muted: #9a9dbd;
+  --subtle: #6c7095;
+
+  --primary: #4b4bf0;
+  --primary-press: #3b3bd6;
+  --primary-soft: #191c48;
+  --primary-soft-2: #23275e;
+  --primary-ink: #b9b9ff;
+  --accent-soft: #3a2a08;
+  --accent-ink: #ffd27a;
+
+  --success: #34c77b;
+  --success-soft: #0f2e22;
+  --warning: #f4a63a;
+  --warning-soft: #33240b;
+  --error: #ff6166;
+  --error-soft: #3a1518;
+  --info-soft: #191c48;
+
+  --map-land: #10132e;
+  --map-block: #151937;
+  --map-road: #1f2347;
+  --map-road-edge: #1a1d3d;
+  --map-major: #2a2f5c;
+  --map-water: #0d2244;
+  --map-park: #10291f;
+  --map-label: #5f6390;
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --sh-2: 0 8px 20px -8px rgba(0, 0, 0, .6);
+  --sh-3: 0 20px 44px -12px rgba(0, 0, 0, .7);
+  --sh-primary: 0 10px 22px -10px rgba(75, 75, 240, .6);
+}
+
+/* ---------- Colour-blind modes: status & map colours ---------- */
+.app[data-cb="protan"], .app[data-cb="deutan"] {
+  --success: #1f6feb;
+  --success-soft: #e3eefe;
+  --error: #d55e00;
+  --error-soft: #fdeadb;
+  --map-park: #dfe6f2;
+}
+.app[data-cb="tritan"] {
+  --success: #009e73;
+  --warning: #cc3d8a;
+  --warning-soft: #fbe6f1;
+  --error: #d1302f;
+  --map-water: #dedfe8;
+}
+.app[data-lang="my"] { --font-ui: "Noto Sans Myanmar", "Inter", sans-serif; --font-display: "Noto Sans Myanmar", "Plus Jakarta Sans", sans-serif; }
