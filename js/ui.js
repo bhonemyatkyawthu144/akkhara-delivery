@@ -42,7 +42,7 @@ const UI = {
   pw(o = {}) { return UI.field({ ...o, type: 'password', icon: o.icon || 'lock', trail: `<button class="trail" data-act="peek" aria-label="Show password">${ic('eye')}</button>` }); },
   select(o = {}) {
     return `<div class="field ${o.fcls || ''}">${o.label ? `<span class="label">${o.label}</span>` : ''}
-      <div class="input select tap" data-act="${o.act}" ${o.p ? `data-p='${esc(JSON.stringify(o.p))}'` : ''} role="button" tabindex="0" id="${o.id || ''}">${o.icon ? ic(o.icon) : ''}<span class="val ${o.value ? '' : 'ph'}">${esc(o.value || o.ph || 'Select')}</span>${ic('chevron-down')}</div>
+      <div class="input select tap" data-act="${o.act}" ${o.p ? `data-p='${esc(JSON.stringify(o.p))}'` : ''} role="button" tabindex="0" id="${o.id || ''}">${o.icon ? ic(o.icon) : ''}<span class="val ${o.value ? '' : 'empty'}">${esc(o.value || o.ph || 'Select')}</span>${ic('chevron-down')}</div>
       ${o.err ? `<div class="hint err">${ic('circle-alert')}${o.err}</div>` : ''}</div>`;
   },
   area(o = {}) {
@@ -361,5 +361,8 @@ function pickSheet({ title, items, cur, onPick, search, cta }) {
       input(t, e, ov) { if (t.matches('[data-sheet-q]')) $('[data-list]', ov.el).innerHTML = list(t.value); },
     },
   });
+  // Bring the current choice into view (e.g. Kamayut part-way down the township list).
+  const on = $('.pick.on', ov.el), box = $('[data-list]', ov.el);
+  if (on && box) box.scrollTop = Math.max(0, on.offsetTop - box.offsetTop - box.clientHeight / 2 + on.offsetHeight / 2);
   return ov;
 }

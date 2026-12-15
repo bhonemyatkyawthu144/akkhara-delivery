@@ -22,7 +22,7 @@
       ['a8', 'Waiting for Approval', () => reset('a8')],
     ]],
     ['Home & Profile', [
-      ['b1', 'Home', J('b1')], ['b2', 'Search', J('b2', ['b1'], { q: 'Junction City' })], ['b3', 'Notifications', J('b3', ['b1'])],
+      ['b1', 'Home', () => { st.order = null; J('b1')(); }], ['b2', 'Search', J('b2', ['b1'], { q: 'Junction City' })], ['b3', 'Notifications', J('b3', ['b1'])],
       ['c1', 'Profile', J('c1', ['b1'])], ['c2', 'Edit Info', J('c2', ['b1', 'c1'])],
     ]],
     ['Customer Delivery', [
@@ -57,7 +57,7 @@
       ['j1', 'Settings', J('j1')], ['j2', 'Account Information', J('j2', ['j1'])], ['j3', 'Language', J('j3', ['j1'])], ['j4', 'Account Security', J('j4', ['j1'])],
       ['j5', 'Change Passcode', J('j5', ['j1', 'j4'])], ['j6', 'Theme', J('j6', ['j1'])], ['j7', 'Contact Us', J('j7', ['j1'])], ['j8', 'My Requests', J('j8', ['j1', 'j7'])],
       ['j9', 'Guide', J('j9', ['j1', 'j7'])], ['j10', 'Delete Account', J('j10', ['j1', 'j2'])], ['j11', 'Deletion Scheduled', J('j11', ['j1', 'j2'])],
-      ['j12', 'Home · Dark Theme', () => { st.theme = 'dark'; applyPrefs(); J('b1')(); }],
+      ['j12', 'Home · Dark Theme', () => { st.theme = 'dark'; st.order = null; applyPrefs(); J('b1')(); }],
     ]],
     ['Dialogs & States', [
       ['p1', 'Log Out Confirm', () => { J('j2', ['j1'])(); after(logoutConfirm); }],

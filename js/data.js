@@ -39,7 +39,7 @@ const DATA = {
   ],
   categories: [
     { id: 'Documents', icon: 'file-text' }, { id: 'Food', icon: 'utensils' }, { id: 'Electronics', icon: 'smartphone' },
-    { id: 'Clothes', icon: 'shopping-bag' }, { id: 'Fragile goods', icon: 'package-open' }, { id: 'Other', icon: 'package' },
+    { id: 'Clothes', icon: 'shopping-bag' }, { id: 'Other', icon: 'package' },
   ],
   sizes: [
     { id: 'Small', sub: 'Fits in a backpack · up to 30 × 30 cm' },
@@ -57,7 +57,7 @@ const DATA = {
 
   orders: [
     { id: 'DL-20482', status: 'active', when: 'Today · 11:02 AM', from: 'Pyay Rd', to: 'Junction City', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Junction City, Bogyoke Rd', price: 2800, item: 'Phone (boxed)', meta: 'Electronics · Small · ~2 kg', pay: 'Cash', vehicle: '2 wheels · Fast' },
-    { id: 'DL-20481', status: 'completed', when: 'Yesterday · 4:10 PM', from: 'Kamayut', to: 'Hledan Centre', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Hledan Centre, Insein Rd', price: 3500, item: 'Documents', meta: 'Documents · Small · 0.5 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', 'Yesterday · 3:22 PM'], ['Picked up by Ko Aung', '3:41 PM'], ['Delivered to Ma Thida', '4:10 PM']] },
+    { id: 'DL-20481', status: 'completed', when: 'Yesterday · 4:10 PM', from: 'Kamayut', to: 'Hledan Centre', via: 'Junction City', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Hledan Centre, Insein Rd', price: 3500, item: 'Documents', meta: 'Documents · Small · 0.5 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', 'Yesterday · 3:22 PM'], ['Picked up by Ko Aung', '3:41 PM'], ['Delivered to Ma Thida', '4:10 PM']] },
     { id: 'DL-20476', status: 'completed', when: '8 Dec · 2:35 PM', from: 'Bahan', to: 'Myanmar Plaza', fromFull: 'No. 45, Thanlwin Rd, Bahan', toFull: 'Myanmar Plaza, Kabar Aye Pagoda Rd', price: 4200, item: 'Birthday cake', meta: 'Food · Medium · ~2 kg', pay: 'KBZPay', vehicle: 'Box · Fast', timeline: [['Order requested', '8 Dec · 1:58 PM'], ['Picked up by Ko Zaw', '2:12 PM'], ['Delivered to Ko Htet', '2:35 PM']] },
     { id: 'DL-20470', status: 'cancelled', when: '2 Dec · 9:30 AM', from: 'Sule', to: 'Thingangyun', fromFull: 'Sule Pagoda Rd, Kyauktada', toFull: 'No. 8, Laydaunkan Rd, Thingangyun', price: 0, item: 'Clothes', meta: 'Clothes · Medium · ~1 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', '2 Dec · 9:12 AM'], ['Cancelled by you', '9:30 AM']] },
   ],

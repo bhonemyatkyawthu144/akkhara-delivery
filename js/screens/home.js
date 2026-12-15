@@ -14,7 +14,7 @@ function activeOrderCard() {
   const o = st.order; if (!o) return '';
   const lbl = { searching: ['Finding a driver…', 'Usually under a minute', 20], coming: ['Ko Aung is on the way', 'Arriving at pick-up in 3 min', 40], arrived: ['Driver at pick-up', 'Hand over your package', 50], picked: ['Package picked up', 'Heading to drop-off', 65], delivering: ['Out for delivery', `Arriving at ${shortAddr(o.to)} soon`, 82], delivered: ['Delivered', 'Rate your driver', 100] }[o.phase] || ['In progress', '', 50];
   return `<button class="hero tap fade-up" data-tab="tab-delivery" style="width:100%;text-align:left;margin-top:18px;padding:18px">
-      <div class="hstack"><span class="tile" style="background:rgba(255,255,255,.14);color:var(--amber)">${ic(o.phase === 'searching' ? 'search' : 'scooter')}</span><span class="grow"><small style="font-size:12px">#${o.id} · ${esc(o.vehicle)}</small><b style="display:block;font:700 17px var(--font-display)">${lbl[0]}</b></span><span class="pill" style="background:var(--amber);color:var(--navy-900)">Track ${ic('arrow-right')}</span></div>
+      <div class="hstack"><span class="tile" style="background:rgba(255,255,255,.14);color:var(--amber)">${ic(o.phase === 'searching' ? 'search' : 'scooter')}</span><span class="grow"><small style="font-size:12px">#${o.id} · ${esc(o.vehicle)}</small><b style="display:block;font:700 17px var(--font-display)">${lbl[0]}</b></span><span class="pill" style="background:var(--amber);color:var(--navy-900)">${o.phase === 'delivered' ? 'Rate' : 'Track'} ${ic(o.phase === 'delivered' ? 'star' : 'arrow-right')}</span></div>
       <div class="progress amber" style="margin-top:14px;background:rgba(255,255,255,.16)"><i style="width:${lbl[2]}%"></i></div><small style="display:block;margin-top:8px">${lbl[1]}</small></button>`;
 }
 /* ---------------- B1 · Home (+ P20 skeleton, J12 dark) ---------------- */
@@ -69,7 +69,7 @@ screen('b2', {
   render(p) {
     const q = p.q || '', f = p.f || 'All';
     const places = DATA.places.filter(x => (x.name + x.addr + x.cat).toLowerCase().includes(q.toLowerCase()));
-    const orders = [...st.orders].filter(o => (o.id + o.from + o.to + o.item).toLowerCase().includes(q.toLowerCase()));
+    const orders = [...st.orders].filter(o => [o.id, o.from, o.to, o.item, o.via].join(' ').toLowerCase().includes(q.toLowerCase()));
     const saved = st.favorites.map(fv => DATA.places.find(x => x.id === fv.id)).filter(x => x && (x.name + x.addr).toLowerCase().includes(q.toLowerCase()));
     const placeRow = x => UI.row({ icon: x.icon, tile: 'round', title: x.name, sub: `${x.addr} · ${x.km} km`, go: 'i2', p: { id: x.id }, chev: true });
     const orderRow = o => UI.row({ icon: 'package', tile: 'round', title: `Order #${o.id}`, sub: `${o.status[0].toUpperCase() + o.status.slice(1)} · ${o.when}`, go: 'g4', p: { id: o.id }, chev: true });
@@ -77,11 +77,12 @@ screen('b2', {
     if (f === 'All' || f === 'Places') res += places.slice(0, f === 'All' ? 3 : 20).map(placeRow).join('');
     if (f === 'All' || f === 'Orders') res += orders.slice(0, f === 'All' ? 2 : 20).map(orderRow).join('');
     if (f === 'Saved') res += saved.map(placeRow).join('');
+    const recent = DATA.recentSearches.length ? `<div class="sec">Recent <button class="link" data-act="clearRecent">Clear</button></div><div class="card list" style="padding:2px 16px">${DATA.recentSearches.map(r => UI.row({ icon: 'clock', tile: 'round', title: r.name, sub: r.addr, act: 'recent', v: r.name })).join('')}</div>` : '';
     return `<header class="bar" style="min-height:104px">${UI.back()}<div class="search grow" style="height:48px">${ic('search')}<input id="sq" value="${esc(q)}" placeholder="Search places, orders…" aria-label="Search" autocomplete="off">${q ? `<button class="icon-btn sm" data-act="clear" aria-label="Clear" style="box-shadow:none">${ic('x')}</button>` : ''}</div></header>
       <main class="body">
         ${UI.chips(['All', 'Places', 'Orders', 'Saved'], f, 'f', { scroll: true })}
-        ${q || f !== 'All' ? `<div class="sec">${q ? 'Results' : f}</div>${res ? `<div class="card list" style="padding:2px 16px">${res}</div>` : UI.empty({ art: `<div class="tile lg round soft" style="width:72px;height:72px;margin-bottom:14px">${ic('search')}</div>`, title: 'No matches', text: `We couldn’t find anything for “${esc(q)}”. Try a township, street or order ID.` })}`
-        : `<div class="sec">Recent <button class="link" data-act="clearRecent">Clear</button></div><div class="card list" style="padding:2px 16px">${DATA.recentSearches.map(r => UI.row({ icon: 'clock', tile: 'round', title: r.name, sub: r.addr, act: 'recent', v: r.name })).join('')}</div>
+        ${q || f !== 'All' ? `<div class="sec">${q ? 'Results' : f}</div>${res ? `<div class="card list" style="padding:2px 16px">${res}</div>` : UI.empty({ art: `<div class="tile lg round soft" style="width:72px;height:72px;margin-bottom:14px">${ic('search')}</div>`, title: 'No matches', text: `We couldn’t find anything for “${esc(q)}”. Try a township, street or order ID.` })}${q ? recent : ''}`
+        : `${recent}
            <div class="sec">Popular near you</div><div class="chips">${['Junction City', 'Hledan', 'Myanmar Plaza', 'Sule', 'Tea shop'].map(t => UI.chip(t, { act: 'recent', cls: 'sm', icon: 'arrow-up-right' })).join('')}</div>`}
       </main>`;
   },

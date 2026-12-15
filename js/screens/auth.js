@@ -88,7 +88,7 @@ screen('a3', {
       <main class="body">
         <span class="tile xl soft round">${ic('mail')}</span>
         <h1 class="h1 mt">Check your email</h1>
-        <p class="lead">We sent a 6-digit code to <b style="color:var(--ink)">${maskEmail(st.user.email)}</b>. ${p.mode === 'login' ? 'It confirms this new login.' : 'Enter it below to continue.'}</p>
+        <p class="lead">We sent a 6-digit code to <b style="color:var(--ink)">${maskEmail(st.user.email)}</b>. Enter it below to continue.</p>
         <div class="otp" id="otp">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit ${i + 1}" value="${pre[i] || ''}" class="${pre[i] ? 'filled' : ''}">`).join('')}</div>
         <div class="hint err" id="otp-err" style="display:none">${ic('circle-alert')}That code is incorrect. Check the latest email.</div>
         <p class="muted" style="font-size:14px;margin-top:18px" id="resend">Didn’t get it? <b style="color:var(--ink)">Resend in <span class="num" id="cd">00:45</span></b></p>

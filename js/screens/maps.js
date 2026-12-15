@@ -9,7 +9,7 @@ function mapFilterSheet(after) {
   const count = () => DATA.places.filter(p => f.cats.includes(p.kind) && p.km <= (f.km >= 10 ? 99 : f.km * 3.2) && (!f.open || p.open) && (!f.favs || isFav(p.id))).length * 2;
   sheet({
     title: 'Filter places', right: `<button class="link" data-ov-act="reset" data-keep="1">Reset</button>`,
-    body: `<span class="label">Category</span><div class="chips" data-cats>${Object.entries(KIND_LABEL).map(([k, l]) => UI.chip(l, { on: f.cats.includes(k), act: 'cat', v: k, icon: { hotel: 'building-2', food: 'utensils', shop: 'shopping-bag', hospital: 'hospital' }[k] })).join('')}</div>
+    body: `<span class="label">Category</span><div class="chips" data-cats>${Object.entries({ ...KIND_LABEL, food: 'Restaurants' }).map(([k, l]) => UI.chip(l, { on: f.cats.includes(k), act: 'cat', v: k, icon: { hotel: 'building-2', food: 'utensils', shop: 'shopping-bag', hospital: 'hospital' }[k] })).join('')}</div>
       <div class="sec">Distance <small data-km>Within ${f.km} km</small></div>
       <input type="range" min="1" max="10" value="${f.km}" data-range aria-label="Distance" style="width:100%;accent-color:var(--navy);height:28px">
       <div class="hstack" style="justify-content:space-between;font-size:12px;color:var(--muted)"><span>1 km</span><span>10 km</span></div>

@@ -98,7 +98,8 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .body::-webkit-scrollbar { display: none; }
 .foot { flex: none; padding: 12px var(--gutter) 34px; position: relative; z-index: 4; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
 .foot::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
-.foot.row { flex-direction: row; }
+/* .row is also the list-row class: restore the footer's own padding and spacing. */
+.foot.row { flex-direction: row; padding: 12px var(--gutter) 34px; gap: 12px; min-height: 0; }
 .foot.row > * { flex: 1; }
 .foot .note { text-align: center; font: var(--t-label); color: var(--muted); }
 .foot .note a, .link { color: var(--primary-ink); font-weight: 650; cursor: pointer; text-decoration: none; }
@@ -180,7 +181,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .input.disabled input { color: var(--muted); }
 .input.select { cursor: pointer; }
 .input.select .val { flex: 1; font: 500 16px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.input.select .val.ph { color: var(--subtle); font-weight: 400; }
+.input.select .val.empty { color: var(--subtle); font-weight: 400; }
 .input.select > .ic:last-child { color: var(--muted); width: 18px; }
 .input.area { height: auto; align-items: flex-start; padding: 14px 16px; }
 .input.area textarea { resize: none; min-height: 84px; line-height: 1.45; font-weight: 400; }
@@ -333,6 +334,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 
 /* Timeline */
 .tl { position: relative; padding-left: 4px; }
+.card.tl { padding: 16px 16px 16px 18px; }
 .tl-i { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
 .tl-i:last-child { padding-bottom: 0; }
 .tl-i::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: 2px; width: 2px; background: var(--line); }
@@ -565,6 +567,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .bars .b small { font: 600 11.5px var(--font-ui); color: var(--muted); }
 .ring { width: 150px; height: 150px; position: relative; display: grid; place-items: center; margin: 0 auto; }
 .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring > div { position: relative; }
 .ring b { font: 800 44px/1 var(--font-display); letter-spacing: -.03em; display: block; text-align: center; }
 .ring span { display: block; font: 500 12.5px var(--font-ui); color: var(--muted); text-align: center; }
 .acc { border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 10px; overflow: hidden; }
@@ -614,3 +617,9 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* Native date inputs: hide the browser's own calendar glyph (the field shows its own icon) and let the
+   whole field open the picker, so the value never collides with the glyph in narrow, half-width fields. */
+.input input[type="date"] { min-width: 0; position: static; }
+.input input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
+.input input[type="date"]::-webkit-datetime-edit { padding: 0; }
