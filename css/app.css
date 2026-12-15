@@ -623,3 +623,32 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .input input[type="date"] { min-width: 0; position: static; }
 .input input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
 .input input[type="date"]::-webkit-datetime-edit { padding: 0; }
+
+/* ---------- A1 Splash ---------- */
+.splash { position: absolute; inset: 0; background: #000080; overflow: hidden; }
+.sp-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-lbl { font: 600 8.5px var(--font-ui); fill: rgba(255,255,255,.26); letter-spacing: .03em; }
+.sp-plan { fill: none; stroke: rgba(255,255,255,.38); stroke-width: 2.5; stroke-dasharray: 0.1 7; stroke-linecap: round; }
+.sp-done { fill: none; stroke: #ffb020; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: opacity .4s; }
+.sp-ring { fill: rgba(255,255,255,.18); transform-box: fill-box; transform-origin: center; }
+.sp-map.waiting .sp-ring { animation: spPulse .9s ease-out; }
+@keyframes spPulse { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.sp-rider { filter: drop-shadow(0 3px 6px rgba(0,0,40,.45)); transition: opacity .4s; }
+.sp-scooter { fill: none; stroke: #000080; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sp-ripple { fill: none; stroke: #ffb020; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sp-drop.arrived .sp-ripple { animation: spRipple 1.1s ease-out; }
+@keyframes spRipple { from { transform: scale(.6); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+.sp-pin { transform-box: fill-box; transform-origin: 50% 100%; }
+.sp-drop.arrived .sp-pin { animation: spLand .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes spLand { 0% { transform: translateY(-10px) scale(.9); } 100% { transform: none; } }
+.sp-chip { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; filter: drop-shadow(0 4px 10px rgba(0,0,40,.35)); }
+.sp-drop.arrived .sp-chip { opacity: 1; transform: none; transition-delay: .25s; }
+.sp-chip-t { font: 700 11.5px var(--font-ui); fill: #0b0c1f; }
+.sp-drop.arrived ~ .sp-rider { opacity: 0; }
+.sp-map.out .sp-done, .sp-map.out .sp-rider, .sp-map.out .sp-chip { opacity: 0; transition-delay: 0s; }
+.sp-brand { position: absolute; left: 0; right: 0; top: max(96px, calc(100% - 676px)); text-align: center; }
+.sp-brand > svg { display: block; margin: 0 auto; filter: drop-shadow(0 12px 24px rgba(0,0,50,.5)); }
+.sp-name { font: 800 32px/1.1 var(--font-display); color: #fff; letter-spacing: -.02em; margin-top: 22px; }
+.sp-sub { font: 700 11.5px var(--font-ui); color: var(--amber); letter-spacing: .22em; text-transform: uppercase; margin-top: 6px; }
+.sp-brand p { color: rgba(255,255,255,.72); font-size: 15.5px; margin: 16px 0 0; }
+.sp-cta { position: absolute; left: 24px; right: 24px; bottom: 34px; display: flex; flex-direction: column; gap: 8px; }

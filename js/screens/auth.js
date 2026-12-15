@@ -13,22 +13,76 @@ function nrcArt(side) {
 }
 
 /* ---------------- A1 · Splash ---------------- */
+/* Splash: flat brand navy with a quiet street map (navy on navy, no glow or grid).
+   Streets, route and markers share one group tilted -8°, so the route runs exactly on the streets.
+   The delivery plays in the empty band between the tagline and the buttons. */
+const SPLASH = {
+  route: 'M70 664 L70 590 L250 590 L250 520 L322 520', pick: [70, 664], drop: [322, 520],
+  map() {
+    const minorH = [44, 100, 220, 276, 326, 440, 520, 652, 712, 772, 836], minorV = [10, 130, 190, 322, 382];
+    const road = (d, w, c) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+    return `<svg class="sp-map" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="spFade" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="540"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="spMask"><rect x="-80" y="-80" width="550" height="1004" fill="url(#spFade)"/></mask></defs>
+      <g mask="url(#spMask)"><g transform="rotate(-8 195 422)">
+        ${minorH.map(y => road(`M-80 ${y} H470`, 5, '#08088b')).join('')}
+        ${minorV.map(x => road(`M${x} -80 V940`, 5, '#08088b')).join('')}
+        ${[160, 380, 590].map(y => road(`M-80 ${y} H470`, 11, '#101098')).join('')}
+        ${[70, 250].map(x => road(`M${x} -80 V940`, 11, '#101098')).join('')}
+        <rect x="136" y="600" width="108" height="46" rx="8" fill="#0a2a7e"/>
+        <text x="190" y="626" class="sp-lbl" text-anchor="middle">People's Park</text>
+        <text x="64" y="470" class="sp-lbl" transform="rotate(-90 64 470)">Pyay Rd</text>
+        <text x="262" y="586" class="sp-lbl">Bogyoke Rd</text>
+      </g></g>
+      <g transform="rotate(-8 195 422)">
+        <path d="${SPLASH.route}" class="sp-plan"/>
+        <path d="${SPLASH.route}" class="sp-done" id="spDone"/>
+        <g transform="translate(${SPLASH.pick})"><circle r="9" class="sp-ring"/><circle r="7" fill="#fff"/><circle r="3" fill="#000080"/></g>
+        <g class="sp-drop" transform="translate(${SPLASH.drop})">
+          <circle r="10" class="sp-ripple"/>
+          <g transform="rotate(8)"><g class="sp-pin"><path d="M0 0 C -4 -7 -12 -13 -12 -22 a12 12 0 0 1 24 0 C 12 -13 4 -7 0 0 Z" fill="#ffb020"/><circle cy="-22" r="4.5" fill="#000080"/></g>
+            <g transform="translate(-45 -70)"><g class="sp-chip"><rect width="90" height="28" rx="14" fill="#fff"/><circle cx="15" cy="14" r="8" fill="#12a150"/><path d="M11.5 14 l2.5 2.5 l4.5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="18.5" class="sp-chip-t">Delivered</text></g></g></g>
+        </g>
+        <g id="spRider" class="sp-rider" transform="translate(${SPLASH.pick})"><g transform="rotate(8)"><circle r="15" fill="#fff"/><svg x="-9.5" y="-10" width="19" height="19" viewBox="0 0 24 24" class="sp-scooter">${ICONS.scooter}</svg></g></g>
+      </g></svg>`;
+  },
+};
+
 screen('a1', {
   title: 'Splash', group: 'A', sb: 'light',
   render() {
-    return `<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 0%, #2323b8 0%, transparent 60%), radial-gradient(90% 60% at 0% 100%, rgba(255,176,32,.28) 0%, transparent 60%), linear-gradient(175deg,#00008f 0%,#000055 100%);overflow:hidden">
-        <svg viewBox="0 0 390 844" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5"><g stroke="rgba(255,255,255,.07)" stroke-width="1">${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 34 - 40} 0 L${i * 34 + 80} 844"/>`).join('')}${Array.from({ length: 20 }, (_, i) => `<path d="M0 ${i * 48} L390 ${i * 48 - 60}"/>`).join('')}</g>
-          <path d="M-20 610 C 80 560, 120 470, 210 470 S 330 400, 410 330" stroke="#ffb020" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-120" dur="4s" repeatCount="indefinite"/></path>
-          <circle cx="210" cy="470" r="6" fill="#ffb020"/><circle cx="210" cy="470" r="14" fill="none" stroke="#ffb020" stroke-opacity=".4" stroke-width="2"/></svg>
-        <div style="position:absolute;top:220px;left:0;right:0;text-align:center" class="fade-up">
-          <div style="display:inline-block;padding:10px;border-radius:30px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)">${ART.logo(88, { light: true })}</div>
-          <div style="font:800 30px/1.1 var(--font-display);color:#fff;letter-spacing:-.02em;margin-top:22px">Akkhara</div>
-          <div style="font:600 13px var(--font-ui);color:var(--amber);letter-spacing:.04em;margin-top:6px">Delivery</div>
-          <p style="color:rgba(255,255,255,.75);font-size:16px;margin:18px 0 0">Send anything, anywhere in town.</p>
+    return `<div class="splash">
+        ${SPLASH.map()}
+        <div class="sp-brand fade-up">
+          ${ART.logo(76, { light: true })}
+          <div class="sp-name">Akkhara</div>
+          <div class="sp-sub">Delivery</div>
+          <p>Send anything, anywhere in town.</p>
         </div>
-        <div class="fade-up d2" style="position:absolute;left:24px;right:24px;bottom:150px;display:flex;justify-content:center;gap:8px">${[['scooter', 'Live tracking'], ['zap', '30-min pick-up'], ['shield-check', 'Verified drivers']].map(([i, t]) => `<span class="pill" style="background:rgba(255,255,255,.1);color:#fff;height:30px">${ic(i)}${t}</span>`).join('')}</div>
-        <div style="position:absolute;left:24px;right:24px;bottom:34px;display:flex;flex-direction:column;gap:8px" class="fade-up d3">${UI.btn('Get Started', { kind: 'accent', go: 'a5' })}<button class="btn btn-ghost" style="color:#fff" data-go="a2">I already have an account</button></div>
+        <div class="sp-cta fade-up d2">${UI.btn('Get Started', { kind: 'accent', go: 'a5' })}<button class="btn btn-ghost" style="color:#fff" data-go="a2">I already have an account</button></div>
       </div>`;
+  },
+  // One delivery, on a loop: pick-up pulses, the rider eases along the streets while the
+  // amber line fills in behind it, the pin lands with a "Delivered" tag, then it fades and restarts.
+  mount(el) {
+    const svg = $('.sp-map', el), done = $('#spDone', el), rider = $('#spRider', el), drop = $('.sp-drop', el);
+    if (!done || !rider) return;
+    const len = done.getTotalLength();
+    done.style.strokeDasharray = `${len} ${len}`;
+    const show = f => { done.style.strokeDashoffset = len * (1 - f); const p = done.getPointAtLength(len * f); rider.setAttribute('transform', `translate(${p.x} ${p.y})`); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(1); drop.classList.add('arrived'); return; }
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const WAIT = 900, DRIVE = 4200, HOLD = 2400, CYCLE = WAIT + DRIVE + HOLD;
+    let raf, t0 = performance.now(), phase = '';
+    const set = ph => { if (ph === phase) return; phase = ph; svg.classList.toggle('waiting', ph === 'wait'); drop.classList.toggle('arrived', ph === 'hold' || ph === 'out'); svg.classList.toggle('out', ph === 'out'); };
+    const tick = now => {
+      const t = (now - t0) % CYCLE;
+      if (t < WAIT) { set('wait'); show(0); }
+      else if (t < WAIT + DRIVE) { set('drive'); show(ease((t - WAIT) / DRIVE)); }
+      else { set(t > CYCLE - 450 ? 'out' : 'hold'); show(1); }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   },
 });
 
