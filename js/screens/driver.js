@@ -174,7 +174,7 @@ screen('f2', {
   render() {
     const j = job();
     return `${MAP.view({ route: FRT.f2.route, pick: FRT.f2.pick, drop: FRT.f2.drop })}
-      <div class="map-top">${UI.ib('chevron-left', { back: true, cls: 'float' })}<span class="grow"></span>${j.plan === 'Fast' ? UI.pill('Fast', 'navy', 'zap').replace('class="pill navy"', 'class="pill navy" style="height:40px;padding:0 16px;font-size:14px"') : UI.pill('Normal', '', 'clock').replace('class="pill "', 'class="pill glass" style="height:40px;padding:0 16px"')}</div>
+      <div class="map-top">${UI.ib('chevron-left', { back: true, cls: 'float' })}<span class="grow"></span>${UI.pkgPill(j.id)}${j.plan === 'Fast' ? UI.pill('Fast', 'navy', 'zap').replace('class="pill navy"', 'class="pill navy" style="height:40px;padding:0 16px;font-size:14px"') : UI.pill('Normal', '', 'clock').replace('class="pill "', 'class="pill glass" style="height:40px;padding:0 16px"')}</div>
       <div class="dock" style="height:auto">
         <div class="grab"></div>
         <div class="body" style="padding-top:14px">
@@ -213,7 +213,7 @@ screen('f3', {
       <div class="dock" style="height:auto">
         <div class="grab"></div>
         <div class="body" style="padding-top:14px">
-          ${UI.stepper(5, 2, 'Go to pick-up')}
+          ${UI.stepper(5, 2, 'Go to pick-up', j.id)}
           <div class="hstack" style="justify-content:space-between;margin-top:-6px"><div><div style="font:800 34px/1.1 var(--font-display)" class="num" id="f3eta">6 min</div><span class="muted" style="font-size:13px" id="f3d">1.2 km · arrive ${clockIn(6)}</span></div>${j.meta.includes('Fragile') ? UI.pill('Fragile', 'warn', 'triangle-alert') : ''}</div>
           <div class="card flat mt hstack" style="padding:10px 12px">${UI.av('MT')}<span class="grow"><b style="display:block;font-size:15px">Min Thu · Sender</b><span class="muted" style="font-size:13px">${esc(shortAddr(j.fromFull))}</span></span>${UI.ib('message-circle', { act: 'chat', cls: 'sm', label: 'Message sender' })}${UI.ib('phone', { act: 'call', cls: 'sm solid', label: 'Call sender' })}</div>
         </div>
@@ -242,7 +242,7 @@ screen('f4', {
     const checks = ['Item matches the photos', 'Package sealed & not damaged', 'Size & weight within limit'];
     return `${UI.bar({ title: 'Pick-up Check', right: UI.ib('circle-help', { act: 'help', label: 'Help' }) })}
       <main class="body">
-        ${UI.stepper(5, 3, 'Verify item')}
+        ${UI.stepper(5, 3, 'Verify item', j.id)}
         <div class="card hstack" style="padding:12px 14px">${UI.av('MT')}<span class="grow"><b style="display:block;font-size:15.5px">Min Thu</b><span class="muted" style="font-size:13px">${esc(j.item)} · ~2 kg · Fragile</span></span>${UI.ib('phone', { act: 'call', label: 'Call customer' })}</div>
         <div class="sec">Customer’s 4 side photos</div>
         <div class="photos">${['Front', 'Back', 'Left', 'Right'].map(s => UI.photoTile(s, true)).join('')}</div>
@@ -273,7 +273,7 @@ screen('f5', {
       <div class="dock" style="height:auto">
         <div class="grab"></div>
         <div class="body" style="padding-top:14px">
-          ${UI.stepper(5, 4, 'Deliver')}
+          ${UI.stepper(5, 4, 'Deliver', j.id)}
           <div class="hstack" style="justify-content:space-between;margin-top:-6px"><div><span class="muted" style="font-size:13px">Delivering to</span><h2 class="h2">${esc(shortAddr(j.toFull))}</h2></div><span class="pill num" style="height:38px;padding:0 14px;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line-strong);background:none" id="f5eta">18 min · 5.1 km</span></div>
           <div class="progress mt"><i style="width:4%" id="f5p"></i></div>
           <div class="card flat mt hstack" style="padding:10px 12px">${UI.av('TA', 'amber')}<span class="grow"><b style="display:block;font-size:15px">Ma Thida Aye · Receiver</b><span class="muted" style="font-size:13px">Bogyoke Rd, Pabedan</span></span>${UI.ib('message-circle', { act: 'chat', cls: 'sm', label: 'Message receiver' })}${UI.ib('phone', { act: 'call', cls: 'sm solid', label: 'Call receiver' })}</div>
@@ -304,7 +304,8 @@ screen('f6', {
       <p style="color:rgba(255,255,255,.7);text-align:center;margin:0 0 14px;font-size:14px;position:relative">${shot ? 'Check the photo is clear, then continue' : 'Take a clear photo of the package at the destination'}</p>
       <div class="cam" id="cam">${shot ? ART.proof() : `<div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,#2a2f52,#11132a)"></div><div style="position:absolute;inset:0;opacity:.85">${ART.proof()}</div>`}
         ${corner('top:18px;left:18px;border-right:0;border-bottom:0', '12px 0 0 0')}${corner('top:18px;right:18px;border-left:0;border-bottom:0', '0 12px 0 0')}${corner('bottom:18px;left:18px;border-right:0;border-top:0', '0 0 0 12px')}${corner('bottom:18px;right:18px;border-left:0;border-top:0', '0 0 12px 0')}
-        <span class="pill" style="position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#0a0b2e">${ic('map-pin')}${esc(shortAddr(j.toFull))} · ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span></div>
+        <span class="pill" style="position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#0a0b2e">${ic('map-pin')}${esc(shortAddr(j.toFull))} · ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span>
+        <span class="pill num" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#0a0b2e">${ic('package')}#${j.id}</span></div>
       <div style="flex:none;padding:22px 30px 40px;display:flex;align-items:center;justify-content:space-between;position:relative">
         ${shot ? `${UI.btn('Retake', { act: 'retake', kind: 'glass', cls: 'auto' })}${UI.btn('Use Photo', { act: 'use', kind: 'accent', cls: 'auto', iconR: 'arrow-right' })}`
         : `<button class="ph" data-act="gallery" style="width:52px;border-radius:12px;aspect-ratio:1" aria-label="Last photo">${ART.box('Front')}</button><button data-act="shoot" aria-label="Take photo" style="width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #0b0c1f"></button>${UI.ib('refresh-cw', { act: 'flip', label: 'Switch camera' }).replace('class="icon-btn"', 'class="icon-btn" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none"')}`}

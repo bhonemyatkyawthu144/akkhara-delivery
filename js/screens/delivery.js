@@ -253,7 +253,7 @@ screen('d5', {
         <button class="card row tap" data-act="payment" style="width:100%;text-align:left;padding:12px 16px">
           <span class="tile round soft">${ic(pay.icon)}</span><span class="ti"><b>${pay.name}</b><span>Change payment method</span></span>${ic('chevron-right', 'chev')}
         </button>
-        <p class="hint" style="justify-content:center;margin-top:16px">${ic('shield-check')}Insured up to 300,000 Ks · Free cancellation before pick-up</p>
+        <p class="hint" style="justify-content:center;margin-top:16px">${ic('shield-check')}<span>Insured up to 300,000 Ks<br>Free to cancel until a driver accepts, then 500 Ks</span></p>
       </main>
       <footer class="foot">${UI.btn(`Confirm & Request`, { act: 'confirm', icon: 'send' })}</footer>`;
   },
@@ -314,7 +314,7 @@ screen('d6', {
     const o = st.order || { id: 'DL-4827-3918', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', plan: st.draft.plan };
     const none = p.none;
     return `${MAP.view({ radar: RT.d6.radar, pick: RT.d6.pick, radarPaused: none, orders: none ? [] : [] , extra: none ? '' : `<div class="mk mk-drv" style="left:70px;top:170px;opacity:.55;transform:translate(-50%,-50%) scale(.7)">${ic('bike')}</div><div class="mk mk-drv" style="left:320px;top:410px;opacity:.55;transform:translate(-50%,-50%) scale(.7)">${ic('bike')}</div>` })}
-      <div class="map-top">${UI.ib('x', { act: 'cancel', cls: 'float', label: 'Cancel request' })}<span class="grow"></span><span class="pill glass" style="height:40px;padding:0 14px;font-size:13.5px">${ic('package')}#${o.id}</span></div>
+      <div class="map-top">${UI.ib('x', { act: 'cancel', cls: 'float', label: 'Cancel request' })}<span class="grow"></span>${UI.pkgPill(o.id)}</div>
       <div class="dock" id="dock" style="height:auto">
         <div class="grab"></div>
         <div class="body" style="padding-top:16px;text-align:center" id="d6b">
@@ -353,7 +353,7 @@ function cancelOrder() {
   const assigned = st.order && st.order.phase !== 'searching';
   modal({
     icon: 'triangle-alert', tone: 'warn', title: 'Cancel this order?',
-    text: assigned ? 'Your driver is already on the way. A 500 Ks cancellation fee may apply.' : 'We’re still finding your driver, so there’s no fee to cancel now.',
+    text: assigned ? 'Your driver is already on the way. A 500 Ks cancellation fee applies.' : 'We’re still finding your driver, so there’s no fee to cancel now.',
     actions: [
       { label: 'Cancel Order', kind: 'danger', run: () => { const o = st.order; if (o) st.orders.unshift({ id: o.id, status: 'cancelled', when: 'Today · ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), from: shortAddr(o.from), to: shortAddr(o.to), fromFull: o.from, toFull: o.to, price: 0, item: o.item, meta: o.meta, pay: o.pay, vehicle: o.vehicle, timeline: [['Order requested', 'Today'], ['Cancelled by you', 'Just now']] }); st.order = null; reset('b1'); toast(assigned ? 'Order cancelled · 500 Ks fee applied' : 'Order cancelled · no fee charged', { icon: 'x' }); } },
       { label: 'Keep Order', kind: 'outline' },
@@ -382,8 +382,8 @@ screen('d7', {
       <div class="map-top"><div class="glass hstack" style="flex:1;border-radius:24px;padding:8px 8px 8px 8px;gap:10px">${UI.ib('chevron-left', { act: 'home', label: 'Back to Home', cls: 'sm' })}<span class="grow"><span class="muted" style="display:block;font-size:12px" id="d7top">${ph.top}</span><b style="display:block;font-size:15px" id="d7addr">${esc(shortAddr(beforePick ? o.from : o.to))}</b></span><button class="pill info" data-act="share" style="height:34px">${ic('share-2')}Share</button></div></div>
       <div class="dock" style="height:auto">
         <div class="grab"></div>
-        <div class="body" style="padding-top:12px">
-          <div class="card flat hstack" style="padding:12px 14px;justify-content:space-between"><b style="font-size:15px" id="d7title">${ph.title}</b><span class="pill navy num" id="d7eta" style="${['arrived', 'picked'].includes(o.phase) ? 'display:none' : ''}">${o.phase === 'delivering' ? '18 min' : '3 min'}</span>${o.phase === 'arrived' ? UI.pill('At pick-up', 'ok', 'map-pin') : o.phase === 'picked' ? UI.pill('Picked up', 'ok', 'package-check') : ''}</div>
+        <div class="body" style="padding-top:4px">
+          <div class="card flat hstack" style="padding:8px 14px;justify-content:space-between"><span class="grow"><b style="display:block;font-size:15px" id="d7title">${ph.title}</b><button class="pkg-copy" data-act="copyNo" aria-label="Copy package number ${o.id}">Package <b class="num">#${o.id}</b>${ic('copy')}</button></span><span class="pill navy num" id="d7eta" style="${['arrived', 'picked'].includes(o.phase) ? 'display:none' : ''}">${o.phase === 'delivering' ? '18 min' : '3 min'}</span>${o.phase === 'arrived' ? UI.pill('At pick-up', 'ok', 'map-pin') : o.phase === 'picked' ? UI.pill('Picked up', 'ok', 'package-check') : ''}</div>
           <div class="hstack mt-s" style="gap:6px;margin:12px 2px 4px" id="d7steps">${labels.map((l, i) => `<div style="flex:1;text-align:center"><i style="display:block;height:5px;border-radius:3px;background:${i <= ph.step ? 'var(--primary)' : 'var(--surface-3)'};transition:background .4s"></i><small style="display:block;font-size:10.5px;margin-top:6px;color:${i === ph.step ? 'var(--ink)' : 'var(--muted)'};font-weight:${i === ph.step ? 650 : 500}">${l}</small></div>`).join('')}</div>
           <div class="card mt-s" style="padding:14px">
             <div class="hstack">${UI.av('KA')}<span class="grow"><b style="display:block;font-size:16px">${DATA.driver.name}</b><span class="muted" style="font-size:13px">${drvRide()}</span></span><span class="pill" style="box-shadow:inset 0 0 0 1.5px var(--ink);background:none;font-weight:700;letter-spacing:.02em">${DATA.driver.plate}</span></div>
@@ -415,6 +415,7 @@ screen('d7', {
     chat() { chatSheet('Ko Aung', 'KA', ['Hi, I’m Ko Aung. I’ll be at Pyay Rd in about 3 minutes.'], ['I’m waiting at the gate', 'Please call when you arrive', 'Thank you!']); },
     call() { callModal('Ko Aung', 'KA', DATA.driver.phone); },
     cancel() { cancelOrder(); },
+    copyNo() { try { navigator.clipboard.writeText(st.order.id).catch(() => {}); } catch (e) {} toast('Package number copied', { icon: 'copy', ms: 1500 }); },
     share() { try { navigator.clipboard.writeText('https://akkhara.app/t/' + trackKey(st.order)).catch(() => {}); } catch (e) {} toast('Live tracking link copied', { icon: 'copy' }); },
   },
 });
