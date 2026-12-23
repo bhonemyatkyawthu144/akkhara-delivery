@@ -5,7 +5,7 @@
   // Runs an overlay/action once the jump's screen has settled; skipped if the user has jumped elsewhere meanwhile.
   const after = fn => { const el = R.el; setTimeout(() => { if (R.el === el && el && el.isConnected) fn(); }, 440); };
   const authed = () => { st.authed = true; st.loaded = true; };
-  const ensureOrder = phase => { if (!st.draft.dropoff) st.draft.dropoff = 'Junction City, Bogyoke Rd'; st.order = { id: 'DL-20482', phase, from: st.draft.pickup, to: st.draft.dropoff, price: quote().total, item: st.draft.item, meta: `${st.draft.category} · ${st.draft.size} · ${st.draft.weight}`, vehicle: '2 wheels · Fast', pay: 'Cash on pick-up', plan: 'fast', vid: 'bike', rating: 0, tags: [] }; };
+  const ensureOrder = phase => { if (!st.draft.dropoff) st.draft.dropoff = 'Junction City, Bogyoke Rd'; st.order = { id: 'DL-4827-3918', phase, from: st.draft.pickup, to: st.draft.dropoff, price: quote().total, item: st.draft.item, meta: `${st.draft.category} · ${st.draft.size} · ${st.draft.weight}`, vehicle: '2 wheels · Fast', pay: 'Cash on pick-up', plan: 'fast', vid: 'bike', rating: 0, tags: [] }; };
   const fullDraft = () => { if (!st.draft.dropoff) st.draft.dropoff = 'Junction City, Bogyoke Rd'; st.perms.loc = true; };
   const J = (id, under = [], p = {}) => () => { authed(); reset(id, p, { under, anim: 'fade' }); };
   const drv = (id, under = ['f1']) => () => { authed(); st.driver = 'approved'; st.online = true; if (!st.job || id === 'f2') st.job = null; job(); if (id === 'f6') st.job.proof = false; reset(id, {}, { under, anim: 'fade' }); };
@@ -45,7 +45,7 @@
       ['f5', 'Delivering', drv('f5')], ['f6', 'Proof Photo', drv('f6')], ['f7', 'Payment Complete', drv('f7')], ['f8', 'Delivery Finished', drv('f8', [])],
     ]],
     ['History', [
-      ['g1', 'Delivery Requests', J('g1')], ['g2', 'Driver Activity', J('g2')], ['g3', 'Transactions', J('g3')], ['g4', 'Record Detail', J('g4', ['g1'], { id: 'DL-20481' })],
+      ['g1', 'Delivery Requests', J('g1')], ['g2', 'Driver Activity', J('g2')], ['g3', 'Transactions', J('g3')], ['g4', 'Record Detail', J('g4', ['g1'], { id: 'DL-2998-5002' })],
     ]],
     ['Gift Tokens', [
       ['h1', 'My Tokens', J('h1', ['b1'])], ['h2', 'Exchange', J('h2', ['b1', 'h1'])], ['h3', 'Exchange Records', J('h3', ['b1', 'h1'])],

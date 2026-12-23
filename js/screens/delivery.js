@@ -302,7 +302,7 @@ function confirmPayment() {
 }
 function placeOrder() {
   const d = st.draft, q = quote();
-  st.order = { id: 'DL-20482', phase: 'searching', from: d.pickup, to: d.dropoff || 'Junction City, Bogyoke Rd', price: q.total, item: d.item, meta: `${d.category} · ${d.size} · ${d.weight}`, vehicle: `${q.vehicle.name} · ${d.plan === 'fast' ? 'Fast' : 'Normal'}`, pay: DATA.payments.find(p => p.id === d.payment).name, plan: d.plan, vid: d.vehicle, rating: 0, tags: [] };
+  st.order = { id: newPackageNo(), phase: 'searching', from: d.pickup, to: d.dropoff || 'Junction City, Bogyoke Rd', price: q.total, item: d.item, meta: `${d.category} · ${d.size} · ${d.weight}`, vehicle: `${q.vehicle.name} · ${d.plan === 'fast' ? 'Fast' : 'Normal'}`, pay: DATA.payments.find(p => p.id === d.payment).name, plan: d.plan, vid: d.vehicle, rating: 0, tags: [] };
   if (d.voucher === 'fd') { st.vouchers = st.vouchers.filter(v => v !== 'fd'); const r = st.exRecords.find(x => x.st === 'Unused' && x.title === 'Free delivery'); r && (r.st = 'Used'); }
   reset('d6', {}, { under: ['b1'], anim: 'up' });
 }
@@ -311,7 +311,7 @@ function placeOrder() {
 screen('d6', {
   title: 'Finding a driver', group: 'D',
   render(p) {
-    const o = st.order || { id: 'DL-20482', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', plan: st.draft.plan };
+    const o = st.order || { id: 'DL-4827-3918', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', plan: st.draft.plan };
     const none = p.none;
     return `${MAP.view({ radar: RT.d6.radar, pick: RT.d6.pick, radarPaused: none, orders: none ? [] : [] , extra: none ? '' : `<div class="mk mk-drv" style="left:70px;top:170px;opacity:.55;transform:translate(-50%,-50%) scale(.7)">${ic('bike')}</div><div class="mk mk-drv" style="left:320px;top:410px;opacity:.55;transform:translate(-50%,-50%) scale(.7)">${ic('bike')}</div>` })}
       <div class="map-top">${UI.ib('x', { act: 'cancel', cls: 'float', label: 'Cancel request' })}<span class="grow"></span><span class="pill glass" style="height:40px;padding:0 14px;font-size:13.5px">${ic('package')}#${o.id}</span></div>
@@ -329,7 +329,7 @@ screen('d6', {
   },
   mount(el, p) {
     if (p.none) return;
-    if (!st.order) { st.order = { id: 'DL-20482', phase: 'searching', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', price: quote().total, item: st.draft.item, meta: 'Electronics · Small · ~2 kg', vehicle: '2 wheels · Fast', pay: 'Cash on pick-up', plan: st.draft.plan, vid: 'bike', tags: [] }; }
+    if (!st.order) { st.order = { id: 'DL-4827-3918', phase: 'searching', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', price: quote().total, item: st.draft.item, meta: 'Electronics · Small · ~2 kg', vehicle: '2 wheels · Fast', pay: 'Cash on pick-up', plan: st.draft.plan, vid: 'bike', tags: [] }; }
     const bars = $$('#seek i', el); let i = 0;
     const tick = () => { if (i < bars.length) { bars[i].classList.add('cur'); i++; later(tick, 900); } };
     later(tick, 200);
@@ -373,7 +373,7 @@ const PH_UI = {
 screen('d7', {
   title: 'Driver on the way', group: 'D',
   render() {
-    const o = st.order || (st.order = { id: 'DL-20482', phase: 'coming', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', price: quote().total, item: st.draft.item, meta: 'Electronics · Small · ~2 kg', vehicle: '2 wheels · Fast', pay: 'Cash on pick-up', plan: 'fast', vid: 'bike', tags: [] });
+    const o = st.order || (st.order = { id: 'DL-4827-3918', phase: 'coming', from: st.draft.pickup, to: st.draft.dropoff || 'Junction City, Bogyoke Rd', price: quote().total, item: st.draft.item, meta: 'Electronics · Small · ~2 kg', vehicle: '2 wheels · Fast', pay: 'Cash on pick-up', plan: 'fast', vid: 'bike', tags: [] });
     if (o.phase === 'searching') o.phase = 'coming';
     const ph = PH_UI[o.phase] || PH_UI.coming, beforePick = ['coming', 'arrived'].includes(o.phase);
     const drvAt = beforePick ? (o.phase === 'arrived' ? RT.d7.pick : RT.d7.approach[0]) : (o.phase === 'picked' ? RT.d7.pick : RT.d7.pick);
@@ -415,7 +415,7 @@ screen('d7', {
     chat() { chatSheet('Ko Aung', 'KA', ['Hi, I’m Ko Aung. I’ll be at Pyay Rd in about 3 minutes.'], ['I’m waiting at the gate', 'Please call when you arrive', 'Thank you!']); },
     call() { callModal('Ko Aung', 'KA', DATA.driver.phone); },
     cancel() { cancelOrder(); },
-    share() { try { navigator.clipboard.writeText('https://akkhara.app/t/DL-20482').catch(() => {}); } catch (e) {} toast('Live tracking link copied', { icon: 'copy' }); },
+    share() { try { navigator.clipboard.writeText('https://akkhara.app/t/' + trackKey(st.order)).catch(() => {}); } catch (e) {} toast('Live tracking link copied', { icon: 'copy' }); },
   },
 });
 function chatSheet(name, init, msgs, quick) {
@@ -447,13 +447,13 @@ Object.assign(ACTIONS, { mute(el) { el.classList.toggle('solid'); }, spk(el) { e
 screen('d8', {
   title: 'Delivered & rate', group: 'D',
   render() {
-    const o = st.order || { id: 'DL-20482', price: 2800, to: 'Junction City, Bogyoke Rd', from: 'No. 12, Pyay Rd, Kamayut', rating: 0, tags: [] };
+    const o = st.order || { id: 'DL-4827-3918', price: 2800, to: 'Junction City, Bogyoke Rd', from: 'No. 12, Pyay Rd, Kamayut', rating: 0, tags: [] };
     const r = o.rating || 0, tags = o.tags || [];
     const time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     return `<main class="body" style="padding-top:70px;text-align:center">
         ${UI.burst()}
         <h1 class="h1 mt">Package delivered!</h1>
-        <p class="lead" style="margin-top:6px">Delivered to Ma Thida at ${time} · #${o.id}</p>
+        <p class="lead" style="margin-top:6px">Delivered to Ma Thida at ${time}<br>#${o.id}</p>
         <button class="card row tap mt" data-act="proof" style="width:100%;text-align:left;padding:10px 14px"><span class="ph" style="width:58px;flex:none;border-radius:12px">${ART.proof()}</span><span class="ti"><span style="margin:0">Proof of delivery</span><b>Photo at ${esc(shortAddr(o.to))}</b></span>${ic('chevron-right', 'chev')}</button>
         <div class="card" style="margin-top:12px;text-align:center">
           <div style="display:flex;justify-content:center">${UI.av('KA', 'lg')}</div>
@@ -468,7 +468,7 @@ screen('d8', {
       <footer class="foot">${UI.btn('Submit Rating', { act: 'submit', disabled: !r })}<button class="btn btn-ghost" data-act="skip">Skip</button></footer>`;
   },
   on: {
-    rate(el) { const o = st.order || (st.order = { id: 'DL-20482', price: 2800, to: 'Junction City', from: 'Pyay Rd', tags: [] }); o.rating = +el.dataset.v; refresh(); const b = $$('.stars button', R.el)[o.rating - 1]; b && b.classList.add('pop'); },
+    rate(el) { const o = st.order || (st.order = { id: 'DL-4827-3918', price: 2800, to: 'Junction City', from: 'Pyay Rd', tags: [] }); o.rating = +el.dataset.v; refresh(); const b = $$('.stars button', R.el)[o.rating - 1]; b && b.classList.add('pop'); },
     tag(el) { const o = st.order || (st.order = { tags: [] }); o.tags = o.tags || []; const t = el.dataset.v; o.tags = o.tags.includes(t) ? o.tags.filter(x => x !== t) : [...o.tags, t]; el.classList.toggle('on'); },
     proof() { viewPhoto(null, ART.proof()); },
     async submit(el) { await busy(el, 700); finishOrder(true); },

@@ -14,7 +14,7 @@ function activeOrderCard() {
   const o = st.order; if (!o) return '';
   const lbl = { searching: ['Finding a driver…', 'Usually under a minute', 20], coming: ['Ko Aung is on the way', 'Arriving at pick-up in 3 min', 40], arrived: ['Driver at pick-up', 'Hand over your package', 50], picked: ['Package picked up', 'Heading to drop-off', 65], delivering: ['Out for delivery', `Arriving at ${shortAddr(o.to)} soon`, 82], delivered: ['Delivered', 'Rate your driver', 100] }[o.phase] || ['In progress', '', 50];
   return `<button class="hero tap fade-up" data-tab="tab-delivery" style="width:100%;text-align:left;margin-top:18px;padding:18px">
-      <div class="hstack"><span class="tile" style="background:rgba(255,255,255,.14);color:var(--amber)">${ic(o.phase === 'searching' ? 'search' : 'scooter')}</span><span class="grow"><small style="font-size:12px">#${o.id} · ${esc(o.vehicle)}</small><b style="display:block;font:700 17px var(--font-display)">${lbl[0]}</b></span><span class="pill" style="background:var(--amber);color:var(--navy-900)">${o.phase === 'delivered' ? 'Rate' : 'Track'} ${ic(o.phase === 'delivered' ? 'star' : 'arrow-right')}</span></div>
+      <div class="hstack"><span class="tile" style="background:rgba(255,255,255,.14);color:var(--amber)">${ic(o.phase === 'searching' ? 'search' : 'scooter')}</span><span class="grow"><small style="font-size:12px">#${o.id} · ${esc(o.vehicle.split(' · ')[0])}</small><b style="display:block;font:700 17px var(--font-display)">${lbl[0]}</b></span><span class="pill" style="background:var(--amber);color:var(--navy-900)">${o.phase === 'delivered' ? 'Rate' : 'Track'} ${ic(o.phase === 'delivered' ? 'star' : 'arrow-right')}</span></div>
       <div class="progress amber" style="margin-top:14px;background:rgba(255,255,255,.16)"><i style="width:${lbl[2]}%"></i></div><small style="display:block;margin-top:8px">${lbl[1]}</small></button>`;
 }
 /* ---------------- B1 · Home (+ P20 skeleton, J12 dark) ---------------- */
@@ -48,7 +48,7 @@ screen('b1', {
           <span class="grow"><span class="pill amber" style="height:22px;font-size:11px">New user</span><b style="display:block;font:700 17px/1.25 var(--font-display);margin-top:6px">20% off your first 3 deliveries</b><span class="muted" style="font-size:13px">Code NEW20 · until 31 Dec</span></span>
           <span class="tile lg round" style="background:var(--navy);color:var(--amber);width:52px;height:52px">${ic('gift')}</span></button>
         ${recent.length ? `<div class="sec">Recent deliveries <button class="link" data-tab="g1">See all</button></div>
-          <div class="card list" style="padding:2px 16px">${recent.map(o => UI.row({ icon: 'package', tile: 'round', title: `${o.from} → ${o.to}`, sub: `#${o.id} · ${o.when}`, go: 'g4', p: { id: o.id }, end: `<span class="end"><b class="num">${ks(o.price)}</b><span>Reorder</span></span>` })).join('')}</div>` : ''}
+          <div class="card list" style="padding:2px 16px">${recent.map(o => UI.row({ icon: 'package', tile: 'round', title: `${o.from} → ${o.to}`, sub: `#${o.id} · ${o.when.split(' · ')[0]}`, go: 'g4', p: { id: o.id }, end: `<span class="end"><b class="num">${ks(o.price)}</b><span>Reorder</span></span>` })).join('')}</div>` : ''}
         <div style="height:90px"></div>
       </main>${UI.navFoot('b1')}`;
   },
@@ -69,7 +69,8 @@ screen('b2', {
   render(p) {
     const q = p.q || '', f = p.f || 'All';
     const places = DATA.places.filter(x => (x.name + x.addr + x.cat).toLowerCase().includes(q.toLowerCase()));
-    const orders = [...st.orders].filter(o => [o.id, o.from, o.to, o.item, o.via].join(' ').toLowerCase().includes(q.toLowerCase()));
+    const pkg = packageDigits(q), typo = pkg.length === 8 && !validPackageNo(q);
+    const orders = [...st.orders].filter(o => (pkg.length > 3 && packageDigits(o.id).includes(pkg)) || [o.id, o.from, o.to, o.item, o.via].join(' ').toLowerCase().includes(q.toLowerCase()));
     const saved = st.favorites.map(fv => DATA.places.find(x => x.id === fv.id)).filter(x => x && (x.name + x.addr).toLowerCase().includes(q.toLowerCase()));
     const placeRow = x => UI.row({ icon: x.icon, tile: 'round', title: x.name, sub: `${x.addr} · ${x.km} km`, go: 'i2', p: { id: x.id }, chev: true });
     const orderRow = o => UI.row({ icon: 'package', tile: 'round', title: `Order #${o.id}`, sub: `${o.status[0].toUpperCase() + o.status.slice(1)} · ${o.when}`, go: 'g4', p: { id: o.id }, chev: true });
@@ -81,7 +82,7 @@ screen('b2', {
     return `<header class="bar" style="min-height:104px">${UI.back()}<div class="search grow" style="height:48px">${ic('search')}<input id="sq" value="${esc(q)}" placeholder="Search places, orders…" aria-label="Search" autocomplete="off">${q ? `<button class="icon-btn sm" data-act="clear" aria-label="Clear" style="box-shadow:none">${ic('x')}</button>` : ''}</div></header>
       <main class="body">
         ${UI.chips(['All', 'Places', 'Orders', 'Saved'], f, 'f', { scroll: true })}
-        ${q || f !== 'All' ? `<div class="sec">${q ? 'Results' : f}</div>${res ? `<div class="card list" style="padding:2px 16px">${res}</div>` : UI.empty({ art: `<div class="tile lg round soft" style="width:72px;height:72px;margin-bottom:14px">${ic('search')}</div>`, title: 'No matches', text: `We couldn’t find anything for “${esc(q)}”. Try a township, street or order ID.` })}${q ? recent : ''}`
+        ${q || f !== 'All' ? `<div class="sec">${q ? 'Results' : f}</div>${res ? `<div class="card list" style="padding:2px 16px">${res}</div>` : UI.empty({ art: `<div class="tile lg round soft" style="width:72px;height:72px;margin-bottom:14px">${ic('search')}</div>`, title: typo ? 'Check the package number' : 'No matches', text: typo ? `Some digits in “${esc(q)}” are wrong. Check the number and try again.` : `We couldn’t find anything for “${esc(q)}”. Try a township, street or package number.` })}${q ? recent : ''}`
         : `${recent}
            <div class="sec">Popular near you</div><div class="chips">${['Junction City', 'Hledan', 'Myanmar Plaza', 'Sule', 'Tea shop'].map(t => UI.chip(t, { act: 'recent', cls: 'sm', icon: 'arrow-up-right' })).join('')}</div>`}
       </main>`;
@@ -116,10 +117,10 @@ screen('b3', {
     readAll() { st.notifications.forEach(n => n.unread = false); refresh(); toast('All notifications marked as read', { ms: 1600 }); },
     open(el) {
       const n = st.notifications.find(x => x.id == el.dataset.v); n.unread = false;
-      if (n.go === 'd7' || n.go === 'd8') return st.order ? tab('tab-delivery') : go('g4', { id: 'DL-20481' });
+      if (n.go === 'd7' || n.go === 'd8') return st.order ? tab('tab-delivery') : go('g4', { id: 'DL-2998-5002' });
       if (n.go === 'j4' && n.title.includes('login')) return modal({ icon: 'shield-alert', tone: 'warn', title: 'Was this you?', text: 'Galaxy A54 logged in from Mandalay on Monday at 9:14 PM.', actions: [{ label: 'Yes, it was me', run: () => toast('Thanks for confirming', { icon: 'shield-check' }) }, { label: 'No, secure my account', kind: 'danger-outline', run: () => go('j4') }] });
       if (n.go === 'b1') { st.draft.promo = 'NEW20'; return toast('NEW20 saved for your next delivery', { icon: 'tag' }); }
-      go(n.go, n.go === 'g4' ? { id: 'DL-20481' } : {});
+      go(n.go, n.go === 'g4' ? { id: 'DL-2998-5002' } : {});
     },
   },
 });

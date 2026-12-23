@@ -56,21 +56,21 @@ const DATA = {
   ],
 
   orders: [
-    { id: 'DL-20482', status: 'active', when: 'Today · 11:02 AM', from: 'Pyay Rd', to: 'Junction City', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Junction City, Bogyoke Rd', price: 2800, item: 'Phone (boxed)', meta: 'Electronics · Small · ~2 kg', pay: 'Cash', vehicle: '2 wheels · Fast' },
-    { id: 'DL-20481', status: 'completed', when: 'Yesterday · 4:10 PM', from: 'Kamayut', to: 'Hledan Centre', via: 'Junction City', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Hledan Centre, Insein Rd', price: 3500, item: 'Documents', meta: 'Documents · Small · 0.5 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', 'Yesterday · 3:22 PM'], ['Picked up by Ko Aung', '3:41 PM'], ['Delivered to Ma Thida', '4:10 PM']] },
-    { id: 'DL-20476', status: 'completed', when: '8 Dec · 2:35 PM', from: 'Bahan', to: 'Myanmar Plaza', fromFull: 'No. 45, Thanlwin Rd, Bahan', toFull: 'Myanmar Plaza, Kabar Aye Pagoda Rd', price: 4200, item: 'Birthday cake', meta: 'Food · Medium · ~2 kg', pay: 'KBZPay', vehicle: 'Box · Fast', timeline: [['Order requested', '8 Dec · 1:58 PM'], ['Picked up by Ko Zaw', '2:12 PM'], ['Delivered to Ko Htet', '2:35 PM']] },
-    { id: 'DL-20470', status: 'cancelled', when: '2 Dec · 9:30 AM', from: 'Sule', to: 'Thingangyun', fromFull: 'Sule Pagoda Rd, Kyauktada', toFull: 'No. 8, Laydaunkan Rd, Thingangyun', price: 0, item: 'Clothes', meta: 'Clothes · Medium · ~1 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', '2 Dec · 9:12 AM'], ['Cancelled by you', '9:30 AM']] },
+    { id: 'DL-4827-3918', status: 'active', when: 'Today · 11:02 AM', from: 'Pyay Rd', to: 'Junction City', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Junction City, Bogyoke Rd', price: 2800, item: 'Phone (boxed)', meta: 'Electronics · Small · ~2 kg', pay: 'Cash', vehicle: '2 wheels · Fast' },
+    { id: 'DL-2998-5002', status: 'completed', when: 'Yesterday · 4:10 PM', from: 'Kamayut', to: 'Hledan Centre', via: 'Junction City', fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Hledan Centre, Insein Rd', price: 3500, item: 'Documents', meta: 'Documents · Small · 0.5 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', 'Yesterday · 3:22 PM'], ['Picked up by Ko Aung', '3:41 PM'], ['Delivered to Ma Thida', '4:10 PM']] },
+    { id: 'DL-6360-0605', status: 'completed', when: '8 Dec · 2:35 PM', from: 'Bahan', to: 'Myanmar Plaza', fromFull: 'No. 45, Thanlwin Rd, Bahan', toFull: 'Myanmar Plaza, Kabar Aye Pagoda Rd', price: 4200, item: 'Birthday cake', meta: 'Food · Medium · ~2 kg', pay: 'KBZPay', vehicle: 'Box · Fast', timeline: [['Order requested', '8 Dec · 1:58 PM'], ['Picked up by Ko Zaw', '2:12 PM'], ['Delivered to Ko Htet', '2:35 PM']] },
+    { id: 'DL-9430-8150', status: 'cancelled', when: '2 Dec · 9:30 AM', from: 'Sule', to: 'Thingangyun', fromFull: 'Sule Pagoda Rd, Kyauktada', toFull: 'No. 8, Laydaunkan Rd, Thingangyun', price: 0, item: 'Clothes', meta: 'Clothes · Medium · ~1 kg', pay: 'Cash', vehicle: '2 wheels · Normal', timeline: [['Order requested', '2 Dec · 9:12 AM'], ['Cancelled by you', '9:30 AM']] },
   ],
 
   nearby: [
-    { id: 'DL-20482', from: 'Pyay Rd', to: 'Junction City', km: 6.4, plan: 'Fast', w: '2 kg', price: 2800, ago: '2 min ago', x: 132, y: 228, fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Junction City, Bogyoke Rd', item: 'Phone (boxed)', meta: 'Electronics · Small · Fragile', min: 22 },
-    { id: 'DL-20483', from: 'Sule', to: 'Hledan Centre', km: 4.1, plan: 'Normal', w: 'Box', price: 2400, ago: '5 min ago', x: 268, y: 262, fromFull: 'Sule Square, Kyauktada', toFull: 'Hledan Centre, Insein Rd', item: 'Shoe box', meta: 'Clothes · Medium · ~1 kg', min: 17 },
-    { id: 'DL-20484', from: 'Botahtaung', to: 'Thingangyun', km: 5.0, plan: 'Normal', w: '3 kg', price: 3000, ago: '8 min ago', x: 222, y: 374, fromFull: 'Strand Rd, Botahtaung', toFull: 'Laydaunkan Rd, Thingangyun', item: 'Rice cooker', meta: 'Electronics · Medium · ~3 kg', min: 20 },
+    { id: 'DL-4827-3918', from: 'Pyay Rd', to: 'Junction City', km: 6.4, plan: 'Fast', w: '2 kg', price: 2800, ago: '2 min ago', x: 132, y: 228, fromFull: 'No. 12, Pyay Rd, Kamayut', toFull: 'Junction City, Bogyoke Rd', item: 'Phone (boxed)', meta: 'Electronics · Small · Fragile', min: 22 },
+    { id: 'DL-9586-9608', from: 'Sule', to: 'Hledan Centre', km: 4.1, plan: 'Normal', w: 'Box', price: 2400, ago: '5 min ago', x: 268, y: 262, fromFull: 'Sule Square, Kyauktada', toFull: 'Hledan Centre, Insein Rd', item: 'Shoe box', meta: 'Clothes · Medium · ~1 kg', min: 17 },
+    { id: 'DL-2721-9604', from: 'Botahtaung', to: 'Thingangyun', km: 5.0, plan: 'Normal', w: '3 kg', price: 3000, ago: '8 min ago', x: 222, y: 374, fromFull: 'Strand Rd, Botahtaung', toFull: 'Laydaunkan Rd, Thingangyun', item: 'Rice cooker', meta: 'Electronics · Medium · ~3 kg', min: 20 },
   ],
 
   notifications: [
     { id: 1, type: 'Orders', icon: 'scooter', title: 'Driver is on the way', text: 'Ko Aung will arrive in 3 min.', time: '2m', day: 'Today', unread: true, go: 'd7' },
-    { id: 2, type: 'Orders', icon: 'check', title: 'Package delivered', text: 'Order #DL-20481 was delivered.', time: '1h', day: 'Today', unread: true, go: 'g4' },
+    { id: 2, type: 'Orders', icon: 'check', title: 'Package delivered', text: 'Order #DL-2998-5002 was delivered.', time: '1h', day: 'Today', unread: true, go: 'g4' },
     { id: 3, type: 'Promos', icon: 'gift', title: 'You earned 50 tokens', text: 'Thanks for your 10th delivery!', time: '3h', day: 'Today', go: 'h1' },
     { id: 4, type: 'Promos', icon: 'percent', title: '20% off your next 3 deliveries', text: 'Use code NEW20 before 31 Dec.', time: '6h', day: 'Today', go: 'b1' },
     { id: 5, type: 'Account', icon: 'shield', title: 'New login detected', text: 'Galaxy A54 · Mandalay. Was this you?', time: 'Mon', day: 'Earlier', go: 'j4' },
@@ -86,15 +86,15 @@ const DATA = {
   ],
   transactions: [
     { month: 'December', items: [
-      { icon: 'package', title: 'Delivery #DL-20482', sub: 'Cash · Today', amt: -2800, unit: 'Ks' },
+      { icon: 'package', title: 'Delivery #DL-4827-3918', sub: 'Cash · Today', amt: -2800, unit: 'Ks' },
       { icon: 'landmark', title: 'Payout to KBZ ••8901', sub: 'Weekly payout · Mon', amt: 126000, unit: 'Ks' },
       { icon: 'gift', title: 'Token exchange', sub: 'Free delivery voucher', amt: -500, unit: 'T' },
-      { icon: 'steering', title: 'Trip earning #DL-20475', sub: '2 wheels · Sun', amt: 2550, unit: 'Ks' },
+      { icon: 'steering', title: 'Trip #DL-4746-0935', sub: '2 wheels · Sun', amt: 2550, unit: 'Ks' },
     ] },
     { month: 'November', items: [
-      { icon: 'package', title: 'Delivery #DL-20468', sub: 'KBZPay · 28 Nov', amt: -3500, unit: 'Ks' },
-      { icon: 'rotate-ccw', title: 'Refund · #DL-20459', sub: 'Cancelled order · 22 Nov', amt: 2400, unit: 'Ks' },
-      { icon: 'package', title: 'Delivery #DL-20455', sub: 'Cash · 19 Nov', amt: -4200, unit: 'Ks' },
+      { icon: 'package', title: 'Delivery #DL-8056-7471', sub: 'KBZPay · 28 Nov', amt: -3500, unit: 'Ks' },
+      { icon: 'rotate-ccw', title: 'Refund · #DL-9236-0094', sub: 'Cancelled order · 22 Nov', amt: 2400, unit: 'Ks' },
+      { icon: 'package', title: 'Delivery #DL-8400-3463', sub: 'Cash · 19 Nov', amt: -4200, unit: 'Ks' },
     ] },
   ],
 
@@ -193,6 +193,27 @@ function newDraft() {
 let st = freshState();
 try { const p = JSON.parse(localStorage.getItem('akkhara.prefs') || '{}'); Object.assign(st, p); } catch (e) {}
 function savePrefs() { try { localStorage.setItem('akkhara.prefs', JSON.stringify({ theme: st.theme, cb: st.cb, cbOn: st.cbOn, lang: st.lang })); } catch (e) {} }
+
+/* ----- Package numbers -----
+   DL-4827-3918: seven random digits plus a check digit (Damm). The check digit catches
+   any single wrong digit and any two neighbouring digits typed the wrong way round. */
+const DAMM = ['0317598642', '7092154863', '4206871359', '1750983426', '6123045978', '3674209581', '5869720134', '8945362017', '9438617205', '2581436790'];
+function dammDigit(digits) { return [...digits].reduce((c, d) => +DAMM[c][+d], 0); }
+// Digits of a typed package number, or '' when the text isn't one. Dashes, spaces and "DL" are optional.
+function packageDigits(text) { return /^\s*#?(dl)?[\s\-\d]+$/i.test(text) ? text.replace(/\D/g, '') : ''; }
+function validPackageNo(text) { const n = packageDigits(text); return n.length === 8 && dammDigit(n) === 0; }
+function newPackageNo() {
+  const used = new Set([...DATA.orders, ...DATA.nearby, ...st.orders].map(o => o.id));
+  for (;;) {
+    const body = String(1e6 + Math.floor(Math.random() * 9e6)), n = body + dammDigit(body), id = `DL-${n.slice(0, 4)}-${n.slice(4)}`;
+    if (!used.has(id)) return id;
+  }
+}
+// The shared tracking link uses its own long random key, so nobody can open it by trying package numbers.
+function trackKey(order) {
+  if (!order.track) order.track = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  return order.track;
+}
 
 /* ----- Pricing ----- */
 // The assigned driver's vehicle follows the vehicle type the customer booked.

@@ -63,7 +63,7 @@ screen('g2', {
   },
   on: {
     bar(el) { cur().params.sel = +el.dataset.v; $$('.bars .b', R.el).forEach(b => b.classList.toggle('on', b === el)); },
-    trip() { go('g4', { id: 'DL-20481', driver: 1 }); },
+    trip() { go('g4', { id: 'DL-2998-5002', driver: 1 }); },
   },
 });
 
@@ -82,7 +82,7 @@ screen('g3', {
   on: {
     tx(el) {
       const t = DATA.transactions.flatMap(m => m.items).find(x => x.title === el.dataset.v);
-      if (t.title.startsWith('Delivery')) return go('g4', { id: 'DL-20481' });
+      if (t.title.startsWith('Delivery')) return go('g4', { id: 'DL-2998-5002' });
       sheet({ title: t.title, lead: `<span class="tile round">${ic(t.icon)}</span>`, body: `<div style="text-align:center;font:800 32px var(--font-display);margin:6px 0 14px;color:${t.amt > 0 ? 'var(--success)' : 'var(--ink)'}" class="num">${t.amt > 0 ? '+' : '–'}${fmt(Math.abs(t.amt))} ${t.unit}</div><div class="card flat">${UI.kv('Status', UI.pill('Completed', 'ok', 'check'))}${UI.kv('Details', t.sub)}${UI.kv('Reference', 'TX-' + (88213 + t.title.length))}</div>`, actions: [{ label: 'Done' }] });
     },
   },
@@ -92,7 +92,7 @@ screen('g3', {
 screen('g4', {
   title: 'Record detail', group: 'G', parent: 'g1',
   render(p) {
-    const o = st.orders.find(x => x.id === p.id) || st.orders.find(x => x.id === 'DL-20481') || DATA.orders[1];
+    const o = st.orders.find(x => x.id === p.id) || st.orders.find(x => x.id === 'DL-2998-5002') || DATA.orders[1];
     const tl = o.timeline || [['Order requested', o.when]];
     return `${UI.bar({ title: `Order #${o.id}`, right: UI.ib('circle-help', { go: 'j7', label: 'Get help' }) })}
       <main class="body">
